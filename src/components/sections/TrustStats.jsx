@@ -1,6 +1,64 @@
-import React from 'react';
-import { Users, Award, ShieldCheck, HeartPulse, Sparkles, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Users, Award, HeartPulse, Sparkles, CheckCircle2 } from 'lucide-react';
 import { clinicData } from '../../data/clinicData';
+
+/**
+ * High-performance smooth Count-Up Number component
+ */
+const CountUpNumber = ({ targetValue, duration = 1800, decimals = 0 }) => {
+  const [displayValue, setDisplayValue] = useState(0);
+  const elementRef = useRef(null);
+  const hasAnimatedRef = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimatedRef.current) {
+          hasAnimatedRef.current = true;
+          
+          const startTime = performance.now();
+          const target = Number(targetValue);
+
+          const step = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            
+            // Quintic Out Easing (ultra smooth, starts energetic and gently glides to a stop)
+            const easeOut = 1 - Math.pow(1 - progress, 4);
+            const currentVal = easeOut * target;
+
+            setDisplayValue(currentVal);
+
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              setDisplayValue(target);
+            }
+          };
+
+          requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [targetValue, duration]);
+
+  const formattedValue = decimals > 0 
+    ? displayValue.toFixed(decimals)
+    : Math.floor(displayValue).toLocaleString();
+
+  return (
+    <span ref={elementRef} className="tabular-nums will-change-transform">
+      {formattedValue}
+    </span>
+  );
+};
 
 export const TrustStats = () => {
   const statIcons = [Users, Award, HeartPulse, Sparkles];
@@ -12,6 +70,8 @@ export const TrustStats = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 divide-y-2 md:divide-y-0 md:divide-x divide-slate-100">
           {clinicData.trustStats.map((stat, idx) => {
             const IconComponent = statIcons[idx % statIcons.length];
+            const hasDecimals = typeof stat.value === 'number' && stat.value % 1 !== 0;
+
             return (
               <div key={idx} className={`pt-4 md:pt-0 ${idx !== 0 ? 'md:pl-8' : ''} flex flex-col`}>
                 <div className="flex items-center gap-2 mb-2">
@@ -25,7 +85,11 @@ export const TrustStats = () => {
 
                 <div className="flex items-baseline gap-1">
                   <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 font-display">
-                    {stat.value.toLocaleString()}
+                    <CountUpNumber 
+                      targetValue={stat.value} 
+                      decimals={hasDecimals ? 1 : 0} 
+                      duration={1800 + idx * 200}
+                    />
                   </span>
                   <span className="text-2xl font-bold text-brand-600">
                     {stat.suffix}
@@ -58,3 +122,5 @@ export const TrustStats = () => {
     </section>
   );
 };
+
+export default TrustStats;

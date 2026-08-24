@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Star, Quote, ShieldCheck, Play, Pause, ChevronLeft, ChevronRight, CheckCircle, Sparkles, Heart } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { Star, CheckCircle, Sparkles } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { Badge } from '../common/Badge';
 import { testimonialsData } from '../../data/testimonialsData';
@@ -7,45 +7,49 @@ import { testimonialsData } from '../../data/testimonialsData';
 export const TestimonialsSection = () => {
   const containerRef = useRef(null);
   const trackRef = useRef(null);
-  const [isPaused, setIsPaused] = useState(false);
-  const [activeReview, setActiveReview] = useState(null);
 
-  // Animation and physics state stored in refs for 60fps smooth loop
+  // High-precision physics refs for 60Hz/120Hz/144Hz buttery smooth scrolling
   const scrollPosRef = useRef(0);
+  const lastTimeRef = useRef(0);
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
   const scrollLeftStartRef = useRef(0);
   const isHoveredRef = useRef(false);
-  const baseSpeedRef = useRef(0.75); // Slow & steady base speed (right to left)
-  const currentSpeedRef = useRef(0.75);
-  const targetSpeedRef = useRef(0.75);
   const mouseInfluenceRef = useRef(0);
   const rafIdRef = useRef(null);
 
   // Triple data list to guarantee seamless 100% gapless infinite loop
   const loopedReviews = [...testimonialsData, ...testimonialsData, ...testimonialsData];
 
-  // Animation frame loop
-  const animate = useCallback(() => {
+  // Base speed: 45 pixels per second (calm, slow, readable steady glide)
+  const BASE_SPEED_PX_PER_SEC = 45;
+
+  useEffect(() => {
     const track = trackRef.current;
     if (track) {
-      if (!isDraggingRef.current && !isPaused) {
-        // Calculate dynamic target speed
-        // If hovered, slow down slightly or steer with mouse movement
+      const singleSetWidth = track.scrollWidth / 3;
+      scrollPosRef.current = singleSetWidth * 0.5;
+      track.scrollLeft = scrollPosRef.current;
+    }
+
+    const animate = (currentTime) => {
+      if (!lastTimeRef.current) lastTimeRef.current = currentTime;
+      const deltaTime = (currentTime - lastTimeRef.current) / 1000; // seconds
+      lastTimeRef.current = currentTime;
+
+      const trackEl = trackRef.current;
+      if (trackEl && !isDraggingRef.current) {
+        // Calculate speed in px per second
+        let speed = BASE_SPEED_PX_PER_SEC;
         if (isHoveredRef.current) {
-          targetSpeedRef.current = baseSpeedRef.current * 0.4 + mouseInfluenceRef.current;
-        } else {
-          targetSpeedRef.current = baseSpeedRef.current;
+          speed = BASE_SPEED_PX_PER_SEC * 0.3 + mouseInfluenceRef.current * 30;
         }
 
-        // Smoothly interpolate current speed towards target speed (inertia dampening)
-        currentSpeedRef.current += (targetSpeedRef.current - currentSpeedRef.current) * 0.08;
+        // Advance scroll position (right to left)
+        scrollPosRef.current += speed * Math.min(deltaTime, 0.1);
 
-        // Advance scroll position from right to left (increasing scrollLeft)
-        scrollPosRef.current += currentSpeedRef.current;
-
-        // Wrap around seamlessly at 1/3 of the total scroll width (one full set length)
-        const singleSetWidth = track.scrollWidth / 3;
+        // Seamless wrap-around
+        const singleSetWidth = trackEl.scrollWidth / 3;
         if (singleSetWidth > 0) {
           if (scrollPosRef.current >= singleSetWidth * 2) {
             scrollPosRef.current -= singleSetWidth;
@@ -54,37 +58,26 @@ export const TestimonialsSection = () => {
           }
         }
 
-        track.scrollLeft = scrollPosRef.current;
+        trackEl.scrollLeft = scrollPosRef.current;
       }
-    }
-    rafIdRef.current = requestAnimationFrame(animate);
-  }, [isPaused]);
 
-  useEffect(() => {
-    // Initial sync
-    if (trackRef.current) {
-      const singleSetWidth = trackRef.current.scrollWidth / 3;
-      scrollPosRef.current = singleSetWidth * 0.5;
-      trackRef.current.scrollLeft = scrollPosRef.current;
-    }
+      rafIdRef.current = requestAnimationFrame(animate);
+    };
 
     rafIdRef.current = requestAnimationFrame(animate);
+
     return () => {
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     };
-  }, [animate]);
+  }, []);
 
-  // Handle Mouse Move: Cursor dynamically steers & moves the stream
+  // Subtle interactive steering on mouse move
   const handleMouseMove = (e) => {
     if (!containerRef.current || isDraggingRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    // Normalized position from -1 (left edge) to +1 (right edge)
     const relativeX = (e.clientX - rect.left) / rect.width;
     const normalized = (relativeX - 0.5) * 2; // -1 to 1
-
-    // Moving cursor towards the left or right subtly steers scroll speed
-    // Right side increases forward right-to-left speed, Left side slows/reverses
-    mouseInfluenceRef.current = normalized * 1.4;
+    mouseInfluenceRef.current = normalized * 1.5;
   };
 
   const handleMouseEnter = () => {
@@ -94,7 +87,6 @@ export const TestimonialsSection = () => {
   const handleMouseLeave = () => {
     isHoveredRef.current = false;
     mouseInfluenceRef.current = 0;
-    targetSpeedRef.current = baseSpeedRef.current;
     if (isDraggingRef.current) {
       isDraggingRef.current = false;
     }
@@ -119,15 +111,14 @@ export const TestimonialsSection = () => {
 
   const handleDragMove = (e) => {
     if (!isDraggingRef.current || !trackRef.current) return;
-    e.preventDefault();
     const x = e.pageX - trackRef.current.offsetLeft;
-    const walk = (x - startXRef.current) * 1.5; // Drag sensitivity
+    const walk = (x - startXRef.current) * 1.5;
     const newPos = scrollLeftStartRef.current - walk;
     trackRef.current.scrollLeft = newPos;
     scrollPosRef.current = newPos;
   };
 
-  // Touch Support for Mobile / Tablets
+  // Touch Support
   const handleTouchStart = (e) => {
     isDraggingRef.current = true;
     startXRef.current = e.touches[0].pageX - trackRef.current.offsetLeft;
@@ -149,17 +140,6 @@ export const TestimonialsSection = () => {
     if (trackRef.current) {
       scrollPosRef.current = trackRef.current.scrollLeft;
     }
-  };
-
-  // Manual Nudge Controls
-  const nudge = (direction) => {
-    if (!trackRef.current) return;
-    const delta = direction === 'left' ? -380 : 380;
-    scrollPosRef.current += delta;
-    trackRef.current.scrollTo({
-      left: scrollPosRef.current,
-      behavior: 'smooth'
-    });
   };
 
   return (
@@ -202,7 +182,7 @@ export const TestimonialsSection = () => {
         </div>
       </div>
 
-      {/* Interactive Infinite Stream Track Container */}
+      {/* Clean Auto-scrolling Stream Track */}
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
@@ -223,8 +203,8 @@ export const TestimonialsSection = () => {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="flex gap-6 overflow-x-hidden scrollbar-none will-change-transform py-2 px-6"
-          style={{ scrollBehavior: isDraggingRef.current ? 'auto' : 'auto' }}
+          className="flex gap-6 overflow-x-hidden scrollbar-none will-change-scroll py-2 px-6"
+          style={{ transform: 'translateZ(0)' }}
         >
           {loopedReviews.map((review, idx) => (
             <div
@@ -282,41 +262,6 @@ export const TestimonialsSection = () => {
               </div>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Interactive Controls & Direction Hint */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-          <span>Move cursor across cards or drag to control speed · Auto-scrolling right to left</span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => nudge('left')}
-            aria-label="Scroll reviews left"
-            className="p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors shadow-sm cursor-pointer"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={() => setIsPaused(!isPaused)}
-            aria-label={isPaused ? "Resume auto scroll" : "Pause auto scroll"}
-            className="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition-colors shadow-sm flex items-center gap-1.5 font-medium cursor-pointer"
-          >
-            {isPaused ? <Play className="w-3.5 h-3.5 text-emerald-600" /> : <Pause className="w-3.5 h-3.5 text-amber-600" />}
-            <span>{isPaused ? 'Resume' : 'Pause'}</span>
-          </button>
-
-          <button
-            onClick={() => nudge('right')}
-            aria-label="Scroll reviews right"
-            className="p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors shadow-sm cursor-pointer"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
         </div>
       </div>
     </section>

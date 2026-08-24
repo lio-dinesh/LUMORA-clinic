@@ -10,14 +10,15 @@ export const Navbar = ({ onOpenBooking, currentView, onViewChange }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    let lastScrolled = false;
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+      const isNowScrolled = window.scrollY > 20;
+      if (isNowScrolled !== lastScrolled) {
+        lastScrolled = isNowScrolled;
+        setIsScrolled(isNowScrolled);
       }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
