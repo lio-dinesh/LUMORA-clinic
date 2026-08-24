@@ -1,5 +1,6 @@
 import React from 'react';
 import { Phone, Mail, MapPin, Clock, ShieldCheck, Heart, ArrowUpRight } from 'lucide-react';
+import { Logo } from './Logo';
 import { clinicData } from '../../data/clinicData';
 import { servicesData } from '../../data/servicesData';
 
@@ -14,17 +15,12 @@ export const Footer = ({ onOpenBooking }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-14 border-b border-slate-800/80">
           {/* Col 1 & 2: Clinic Brand & Philosophy */}
           <div className="lg:col-span-2 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-sky-400 flex items-center justify-center shadow-md">
-                <div className="relative w-5 h-5 flex items-center justify-center">
-                  <div className="absolute w-1.5 h-4.5 bg-white rounded-full"></div>
-                  <div className="absolute w-4.5 h-1.5 bg-white rounded-full"></div>
-                </div>
-              </div>
-              <span className="text-2xl font-bold tracking-tight text-white font-display">
-                ARVENA<span className="text-brand-400 font-light ml-1">MEDICAL</span>
-              </span>
-            </div>
+            <Logo
+              variant="dark"
+              size="lg"
+              withLink
+              imgClassName="h-14 sm:h-16 w-auto"
+            />
 
             <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
               {clinicData.subheading}

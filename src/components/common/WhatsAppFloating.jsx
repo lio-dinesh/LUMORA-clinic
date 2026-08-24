@@ -4,7 +4,7 @@ import { clinicData } from '../../data/clinicData';
 
 export const WhatsAppFloating = () => {
   const whatsappNumber = clinicData.contact.whatsapp.replace(/[^0-9]/g, '');
-  const message = encodeURIComponent("Hello Arvena Medical Concierge, I would like to enquire about an appointment.");
+  const message = encodeURIComponent("Hello Lumora Health & Wellness Clinic Concierge, I would like to enquire about an appointment.");
   const url = `https://wa.me/${whatsappNumber}?text=${message}`;
 
   return (

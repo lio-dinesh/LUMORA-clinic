@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <!-- Linear & Radial Gradients for Lumora Cross & Leaves -->
+    <linearGradient id="lumoraGradCross1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0052cc" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#00d4ff" />
+    </linearGradient>
+    <linearGradient id="lumoraGradCross2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="70%" stop-color="#00b4d8" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="lumoraGradLeaf1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="60%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="lumoraGradLeaf2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d9488" />
+      <stop offset="100%" stop-color="#2dd4bf" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0284c7" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Cross Base Left & Top & Bottom Wings with rounded corners -->
+  <g filter="url(#softGlow)">
+    <!-- Main Cross Body -->
+    <path d="M 45,18 C 45,12 51,8 57,8 L 63,8 C 69,8 75,12 75,18 L 75,45 L 102,45 C 108,45 112,51 112,57 L 112,63 C 112,69 108,75 102,75 L 75,75 L 75,102 C 75,108 69,112 63,112 L 57,112 C 51,112 45,108 45,102 L 45,75 L 18,75 C 12,75 8,69 8,63 L 8,57 C 8,51 12,45 18,45 L 45,45 Z" 
+          fill="url(#lumoraGradCross1)" />
+          
+    <!-- 3D Contour Ribbon Wing (Left & Bottom) -->
+    <path d="M 18,45 L 45,45 L 45,75 L 18,75 C 12,75 8,69 8,63 L 8,57 C 8,51 12,45 18,45 Z" 
+          fill="url(#lumoraGradCross2)" opacity="0.95" />
+    <path d="M 45,75 L 75,75 L 75,102 C 75,108 69,112 63,112 L 57,112 C 51,112 45,108 45,102 Z" 
+          fill="url(#lumoraGradCross1)" />
+
+    <!-- Center Human / Dynamic Wellness Curve -->
+    <circle cx="60" cy="42" r="7.5" fill="#ffffff" />
+    <path d="M 45,66 C 50,56 70,56 75,66 C 72,78 48,78 45,66 Z" fill="#ffffff" opacity="0.95" />
+    <path d="M 52,62 C 60,60 68,68 62,86 C 56,76 53,68 52,62 Z" fill="#ffffff" />
+  </g>
+
+  <!-- Sprouting Leaves at Top-Right -->
+  <!-- Upper Large Leaf -->
+  <path d="M 74,40 C 74,40 88,14 110,12 C 110,12 112,32 94,44 C 84,50 74,40 74,40 Z" 
+        fill="url(#lumoraGradLeaf1)" />
+  <path d="M 77,38 Q 92,26 108,14" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+  <!-- Lower Small Leaf -->
+  <path d="M 86,43 C 86,43 98,34 114,35 C 114,35 113,48 101,53 C 94,56 86,43 86,43 Z" 
+        fill="url(#lumoraGradLeaf2)" />
+</svg>

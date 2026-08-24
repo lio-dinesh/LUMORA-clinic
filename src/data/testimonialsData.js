@@ -58,5 +58,41 @@ export const testimonialsData = [
     quote: "Dr. Ross's executive health screening uncovered early metabolic markers my previous general checkup missed. The actionable lifestyle plan and follow-up support have genuinely transformed my daily energy.",
     verified: true,
     treatment: "Comprehensive Longevity Health Audit"
+  },
+  {
+    id: "t6",
+    name: "Clara Althaus-Weber",
+    category: "Women's Health Patient",
+    age: "41",
+    rating: 5,
+    date: "2 weeks ago",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+    quote: "The personalized hormone panel and integrative wellness plan restored my focus and vitality. Dr. Vance takes the time to explain every biomarker in depth. Outstanding compassionate care.",
+    verified: true,
+    treatment: "Hormonal Health & Integrative Care"
+  },
+  {
+    id: "t7",
+    name: "Dr. Marcus Sterling, PhD",
+    category: "Neurology Patient",
+    age: "63",
+    rating: 5,
+    date: "3 weeks ago",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
+    quote: "Having state-of-the-art 3T MRI diagnostics in the same building with immediate specialist review saved me weeks of anxiety. The entire team at Lumora operates with seamless precision.",
+    verified: true,
+    treatment: "High-Resolution Neuro-Imaging & Evaluation"
+  },
+  {
+    id: "t8",
+    name: "Amina Al-Mansoor",
+    category: "Preventive Care Patient",
+    age: "29",
+    rating: 5,
+    date: "1 week ago",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+    quote: "The zero wait-time policy is 100% genuine. From the moment I stepped inside, the coordinators took care of everything. Best clinic experience I have ever had anywhere in the country.",
+    verified: true,
+    treatment: "Comprehensive Preventive Wellness Screen"
   }
 ];

@@ -12,7 +12,7 @@ export const ContactAndMap = () => {
         {/* Header */}
         <SectionHeading
           eyebrow="Location & Accessibility"
-          title="Visit Arvena Medical in the"
+          title="Visit Lumora Health & Wellness in the"
           titleHighlight="Metro Health District"
           description="Centrally located with private valet parking, direct patient drop-off, and seamless transit connections."
           align="center"
@@ -61,7 +61,7 @@ export const ContactAndMap = () => {
                 </div>
               </div>
               <div className="mt-3 px-4 py-1.5 rounded-full bg-navy-900/90 backdrop-blur-md text-white text-xs font-bold border border-white/20 shadow-lg">
-                Arvena Medical Plaza
+                Lumora Health & Wellness Plaza
               </div>
             </div>
 

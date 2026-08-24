@@ -23,8 +23,8 @@ export const AboutView = ({ onBack, onOpenBooking }) => {
         <SectionHeading
           eyebrow="Our Story & Philosophy"
           title="Pioneering Human-Centered"
-          titleHighlight="Private Medicine"
-          description="Arvena Medical was established with a singular vision: to create an outpatient clinical sanctuary where medical excellence meets uncompromised compassion and respect for patient dignity."
+          titleHighlight="Health & Wellness"
+          description="Lumora Health & Wellness Clinic was established with a singular vision: to create an outpatient clinical sanctuary where medical excellence meets uncompromised compassion and respect for patient dignity."
           align="left"
         />
 
@@ -33,7 +33,7 @@ export const AboutView = ({ onBack, onOpenBooking }) => {
           <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3]">
             <img
               src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80"
-              alt="Arvena Medical Clinic Interior Reception"
+              alt="Lumora Health & Wellness Clinic Interior Reception"
               className="w-full h-full object-cover"
             />
           </div>
@@ -46,7 +46,7 @@ export const AboutView = ({ onBack, onOpenBooking }) => {
               Too often, modern medical visits are characterized by crowded waiting rooms, rushed 7-minute physician interactions, and fragmented diagnostic delays. We believe that true healing begins in an environment designed for peace and unhurried clinical rigor.
             </p>
             <p>
-              At Arvena Medical, every consultation is allotted sufficient time for comprehensive diagnostic history-taking, physical examination, and shared medical decision-making.
+              At Lumora Health & Wellness Clinic, every consultation is allotted sufficient time for comprehensive diagnostic history-taking, physical examination, and shared medical decision-making.
             </p>
 
             <div className="pt-2 grid grid-cols-2 gap-3">

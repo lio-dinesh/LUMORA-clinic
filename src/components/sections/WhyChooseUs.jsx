@@ -23,7 +23,7 @@ export const WhyChooseUs = ({ onOpenBooking }) => {
         
         {/* Header */}
         <SectionHeading
-          eyebrow="Why Choose Arvena Medical"
+          eyebrow="Why Choose Lumora"
           title="Engineered for Clinical Precision &"
           titleHighlight="Patient Serenity"
           description="We dismantled the traditional stressful hospital experience and rebuilt it from the ground up to honor your time, comfort, and clinical outcomes."

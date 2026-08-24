@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Phone, Calendar, Menu, X, ShieldCheck, ChevronRight } from 'lucide-react';
 import { Button } from './Button';
 import { Badge } from './Badge';
+import { Logo } from './Logo';
 import { clinicData } from '../../data/clinicData';
 
 export const Navbar = ({ onOpenBooking, currentView, onViewChange }) => {
@@ -83,29 +84,14 @@ export const Navbar = ({ onOpenBooking, currentView, onViewChange }) => {
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           {/* Logo */}
-          <a
-            href="#hero"
+          <Logo
+            variant="light"
+            size="md"
+            withLink
             onClick={(e) => handleNavClick(e, { href: '#hero', view: 'home' })}
-            className="flex items-center gap-3 group cursor-pointer"
-          >
-            {/* Custom Minimal Healthcare Symbol */}
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 via-brand-600 to-sky-400 flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform duration-300">
-              <div className="relative w-5 h-5 flex items-center justify-center">
-                {/* Minimalist modern cross with curved leaf motif */}
-                <div className="absolute w-1.5 h-4.5 bg-white rounded-full"></div>
-                <div className="absolute w-4.5 h-1.5 bg-white rounded-full"></div>
-                <div className="absolute w-2 h-2 rounded-full bg-sky-300 top-0.5 right-0.5 opacity-90"></div>
-              </div>
-            </div>
-            <div>
-              <span className="text-xl sm:text-2xl font-bold tracking-tight text-navy-900 font-display block leading-none">
-                ARVENA<span className="text-brand-600 font-light ml-1">MEDICAL</span>
-              </span>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-600 block mt-1">
-                Multi-Specialty Clinic
-              </span>
-            </div>
-          </a>
+            className="flex-shrink-0"
+            imgClassName="h-11 sm:h-13 w-auto drop-shadow-sm"
+          />
 
           {/* Desktop Nav Links */}
           <div className="hidden lg:flex items-center gap-1 xl:gap-2">

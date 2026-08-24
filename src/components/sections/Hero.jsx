@@ -88,7 +88,7 @@ export const Hero = ({ onOpenBooking, onExploreSpecialists }) => {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100 aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5]">
                 <img
                   src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=80"
-                  alt="Doctor consulting a patient with care and precision at Arvena Medical"
+                  alt="Doctor consulting a patient with care and precision at Lumora Health & Wellness Clinic"
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent" />

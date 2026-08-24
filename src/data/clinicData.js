@@ -1,7 +1,8 @@
 export const clinicData = {
-  name: "Arvena Medical",
-  tagline: "Exceptional Care. Designed Around You.",
-  subheading: "A premier multi-specialty medical center combining distinguished physicians, advanced diagnostic technology, and a profoundly human patient experience.",
+  name: "Lumora Health & Wellness Clinic",
+  shortName: "Lumora",
+  tagline: "Better Health. Brighter Tomorrow.",
+  subheading: "A premier multi-specialty health and wellness clinic combining distinguished physicians, state-of-the-art diagnostic technology, and personalized compassionate care.",
   experienceYears: "20+",
   patientsServed: "15,000+",
   specialistsCount: "14",
@@ -12,10 +13,10 @@ export const clinicData = {
     phone: "+1 (800) 492-7836",
     emergencyPhone: "+1 (800) 911-CARE",
     whatsapp: "+1 (800) 492-7836",
-    email: "concierge@arvenamedical.com",
+    email: "concierge@lumoraclinic.com",
     address: "450 Medical Boulevard, Suite 800",
     cityStateZip: "Metro Health District, CA 90210",
-    mapsUrl: "https://maps.google.com/?q=Arvena+Medical+District",
+    mapsUrl: "https://maps.google.com/?q=Lumora+Health+and+Wellness+Clinic",
   },
   
   hours: [

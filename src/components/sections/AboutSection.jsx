@@ -18,7 +18,7 @@ export const AboutSection = ({ onLearnMore, onOpenBooking }) => {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] sm:aspect-[16/11]">
                 <img
                   src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
-                  alt="Modern doctor consultation room at Arvena Medical"
+                  alt="Modern doctor consultation room at Lumora Health & Wellness Clinic"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/40 to-transparent" />
@@ -36,7 +36,7 @@ export const AboutSection = ({ onLearnMore, onOpenBooking }) => {
                   </div>
                   <div>
                     <p className="text-xs italic text-slate-700 leading-snug">
-                      "We designed Arvena to replace clinical anxiety with warmth, world-class precision, and uninterrupted physician attention."
+                      "We designed Lumora to replace clinical anxiety with warmth, world-class precision, and uninterrupted physician attention."
                     </p>
                     <div className="mt-2 text-[11px] font-bold text-navy-900">
                       Dr. David Ross, MD, FACP
@@ -57,7 +57,7 @@ export const AboutSection = ({ onLearnMore, onOpenBooking }) => {
               eyebrow="About Our Clinic"
               title="Modern Medicine."
               titleHighlight="Human Care."
-              description="Founded on the principle that exceptional healthcare requires both cutting-edge clinical science and unhurried human connection. Arvena Medical provides seamless, integrated outpatient care across 8 vital disciplines."
+              description="Founded on the principle that exceptional healthcare requires both cutting-edge clinical science and unhurried human connection. Lumora Health & Wellness Clinic provides seamless, integrated outpatient care across 8 vital disciplines."
               align="left"
               className="mb-6"
             />
