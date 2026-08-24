@@ -1,0 +1,62 @@
+export const testimonialsData = [
+  {
+    id: "t1",
+    name: "Eleanor Vance-Sterling",
+    category: "Cardiology Patient",
+    age: "52",
+    rating: 5,
+    date: "2 weeks ago",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+    quote: "From the concierge greeting to Dr. Vance's thorough cardiac assessment, every detail exceeded my expectations. Having diagnostic results ready during the same visit was a breath of fresh air.",
+    verified: true,
+    treatment: "Executive Cardiac Wellness Assessment"
+  },
+  {
+    id: "t2",
+    name: "Robert M. Henderson",
+    category: "Orthopedics Patient",
+    age: "46",
+    rating: 5,
+    date: "1 month ago",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+    quote: "After months of persistent knee pain, Dr. Chen provided a clear, non-surgical pathway. Within 6 weeks of joint preservation therapy and physical rehab with Dr. Lin, I was back to running without discomfort.",
+    verified: true,
+    treatment: "Ultrasound-Guided Knee Therapy"
+  },
+  {
+    id: "t3",
+    name: "Sophia Martinez",
+    category: "Dermatology Patient",
+    age: "34",
+    rating: 5,
+    date: "3 weeks ago",
+    avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&q=80",
+    quote: "Dr. Jenkins listened closely to my concerns and designed a tailored protocol for my rosacea. The clinic is pristine, quiet, and doesn't feel like a chaotic hospital at all. Truly five-star medicine.",
+    verified: true,
+    treatment: "Precision Laser Dermatology"
+  },
+  {
+    id: "t4",
+    name: "James & Lauren Thornton",
+    category: "Pediatrics Family",
+    age: "Parents of Leo (Age 4)",
+    rating: 5,
+    date: "Just recently",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+    quote: "Dr. Montgomery was extraordinarily gentle with our four-year-old son. He didn't shed a single tear during his vaccination! The pediatric lounge made the entire visit completely stress-free.",
+    verified: true,
+    treatment: "Annual Pediatric Wellness & Immunizations"
+  },
+  {
+    id: "t5",
+    name: "Deepak Srinivasan",
+    category: "Executive Health Patient",
+    age: "58",
+    rating: 5,
+    date: "Last month",
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+    quote: "Dr. Ross's executive health screening uncovered early metabolic markers my previous general checkup missed. The actionable lifestyle plan and follow-up support have genuinely transformed my daily energy.",
+    verified: true,
+    treatment: "Comprehensive Longevity Health Audit"
+  }
+];
