@@ -10,14 +10,15 @@ export const clinicData = {
   avgWaitTime: "< 15 mins",
   
   contact: {
-    phone: "+1 (800) 492-7836",
-    emergencyPhone: "+1 (800) 911-CARE",
-    whatsapp: "+1 (800) 492-7836",
+    phone: "+91 82203 56929",
+    emergencyPhone: "+91 82203 56929",
+    whatsapp: "+91 82203 56929",
     email: "concierge@lumoraclinic.com",
     address: "Dr. V.P.R. Nagar, Manimangalam",
     cityStateZip: "Tambaram, Chennai - 601301",
     fullAddress: "Dr. V.P.R. Nagar, Manimangalam, Tambaram, Chennai - 601301",
     mapsUrl: "https://maps.google.com/?q=Dr.+V.P.R.+Nagar,+Manimangalam,+Tambaram,+Chennai+-+601301",
+    mapEmbedUrl: "https://maps.google.com/maps?q=Dr.+V.P.R.+Nagar,+Manimangalam,+Tambaram,+Chennai+-+601301&t=&z=15&ie=UTF8&iwloc=&output=embed",
   },
   
   hours: [

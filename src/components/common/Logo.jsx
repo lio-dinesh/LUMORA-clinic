@@ -11,6 +11,7 @@ import logoIcon from '../../assets/logo-icon.png';
  * @param {string} className - optional additional wrapper classes
  * @param {string} imgClassName - optional classes for the <img> tag
  * @param {boolean} withLink - wrap in link to #hero
+ * @param {boolean} glow - enable low glowing light animation effect
  * @param {function} onClick - click handler for smooth scrolling
  */
 export const Logo = ({
@@ -19,6 +20,7 @@ export const Logo = ({
   className = '',
   imgClassName = '',
   withLink = false,
+  glow = true,
   onClick,
   alt = 'Lumora Health & Wellness Clinic',
   ...props
@@ -40,15 +42,32 @@ export const Logo = ({
     custom: '',
   }[size] || 'h-10 sm:h-12';
 
-  const imageElement = (
-    <img
-      src={src}
-      alt={alt}
-      className={`w-auto object-contain transition-transform duration-300 select-none ${sizeClasses} ${imgClassName}`}
-      loading="eager"
-      decoding="async"
-      {...props}
-    />
+  const logoContent = (
+    <div className="relative inline-flex items-center">
+      {/* Low Glowing Light Ambient Effect behind the logo icon */}
+      {glow && (
+        <div
+          className={`absolute left-0.5 sm:left-1.5 top-1/2 -translate-y-1/2 w-9 sm:w-12 h-9 sm:h-12 rounded-full pointer-events-none animate-logo-glow ${
+            variant === 'dark'
+              ? 'bg-gradient-to-tr from-brand-400/30 via-sky-300/35 to-emerald-300/25 blur-lg'
+              : 'bg-gradient-to-tr from-sky-400/40 via-brand-500/35 to-teal-300/30 blur-lg'
+          }`}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Main Logo Image with subtle breathing light aura */}
+      <img
+        src={src}
+        alt={alt}
+        className={`w-auto object-contain transition-all duration-300 select-none relative z-10 ${
+          glow ? 'animate-logo-image-glow' : ''
+        } ${sizeClasses} ${imgClassName}`}
+        loading="eager"
+        decoding="async"
+        {...props}
+      />
+    </div>
   );
 
   if (withLink) {
@@ -60,7 +79,7 @@ export const Logo = ({
         aria-label="Lumora Health & Wellness Clinic - Home"
       >
         <div className="transition-transform duration-300 group-hover:scale-[1.02]">
-          {imageElement}
+          {logoContent}
         </div>
       </a>
     );
@@ -68,7 +87,7 @@ export const Logo = ({
 
   return (
     <div className={`inline-flex items-center ${className}`}>
-      {imageElement}
+      {logoContent}
     </div>
   );
 };

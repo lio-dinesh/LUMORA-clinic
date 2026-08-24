@@ -85,6 +85,35 @@
       radial-gradient(at 10% 20%, rgba(14, 135, 238, 0.08) 0px, transparent 50%),
       radial-gradient(at 90% 80%, rgba(56, 189, 248, 0.08) 0px, transparent 50%);
   }
+
+  /* Low Glowing Light Effect for Logo */
+  .animate-logo-glow {
+    animation: logoGlowPulse 4s ease-in-out infinite;
+  }
+
+  .animate-logo-image-glow {
+    animation: logoImageGlow 4s ease-in-out infinite;
+  }
+}
+
+@keyframes logoGlowPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(-50%) scale(0.92);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-50%) scale(1.15);
+  }
+}
+
+@keyframes logoImageGlow {
+  0%, 100% {
+    filter: drop-shadow(0 1px 4px rgba(2, 105, 206, 0.12));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.42)) drop-shadow(0 0 18px rgba(2, 105, 206, 0.22));
+  }
 }
 
 /* Accessibility Focus States */

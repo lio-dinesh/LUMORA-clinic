@@ -92,7 +92,7 @@ export const BookingConfirmationModal = ({ booking, isOpen, onClose }) => {
           </Button>
 
           <a
-            href={`https://wa.me/${clinicData.contact.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello Lumora Health & Wellness Clinic, I just booked appointment ${booking.confirmationId}`)}`}
+            href={`https://wa.me/${clinicData.contact.whatsapp.replace(/[^0-9]/g, '').length === 10 ? `91${clinicData.contact.whatsapp.replace(/[^0-9]/g, '')}` : clinicData.contact.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello Lumora Health & Wellness Clinic, I just booked appointment ${booking.confirmationId}`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition-colors flex items-center justify-center gap-2"

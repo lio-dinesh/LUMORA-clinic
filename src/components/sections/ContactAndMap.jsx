@@ -21,23 +21,21 @@ export const ContactAndMap = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Column: Interactive Map Interface */}
-          <div className="lg:col-span-7 rounded-3xl overflow-hidden shadow-xl border border-slate-200/90 bg-slate-900 relative min-h-[380px] lg:min-h-[440px] flex flex-col justify-between">
-            {/* Visual Map Representation */}
-            <div className="absolute inset-0 bg-slate-950">
-              {/* Stylized Architectural Map Canvas */}
-              <div 
-                className="w-full h-full opacity-60 bg-cover bg-center"
-                style={{
-                  backgroundImage: `url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80')`
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent" />
-            </div>
+          <div className="lg:col-span-7 rounded-3xl overflow-hidden shadow-xl border border-slate-200/90 bg-slate-100 relative min-h-[420px] lg:min-h-[480px] flex flex-col justify-between group">
+            {/* Real Interactive Google Maps Embed */}
+            <iframe
+              title="Lumora Health & Wellness Clinic Location Map"
+              src={clinicData.contact.mapEmbedUrl}
+              className="absolute inset-0 w-full h-full border-0 z-0"
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
 
             {/* Top Map Action Bar */}
-            <div className="relative z-10 p-6 flex items-center justify-between">
-              <div className="px-3.5 py-1.5 rounded-xl bg-navy-900/90 text-white backdrop-blur-md text-xs font-semibold flex items-center gap-2 border border-white/10">
-                <MapPin className="w-3.5 h-3.5 text-brand-400" />
+            <div className="relative z-10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2.5 pointer-events-none">
+              <div className="px-3.5 py-1.5 rounded-xl bg-navy-900/90 text-white backdrop-blur-md text-xs font-semibold flex items-center gap-2 border border-white/10 shadow-lg pointer-events-auto">
+                <MapPin className="w-3.5 h-3.5 text-brand-400 shrink-0" />
                 <span>Dr. V.P.R. Nagar, Tambaram, Chennai</span>
               </div>
 
@@ -45,33 +43,20 @@ export const ContactAndMap = () => {
                 href={clinicData.contact.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl bg-white text-navy-900 hover:bg-slate-100 text-xs font-bold transition-all flex items-center gap-1.5 shadow-md"
+                className="px-4 py-2 rounded-xl bg-white text-navy-900 hover:bg-slate-100 text-xs font-bold transition-all flex items-center gap-1.5 shadow-lg border border-slate-200/80 pointer-events-auto hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 <span>Open in Google Maps</span>
-                <ExternalLink className="w-3.5 h-3.5 text-brand-600" />
+                <ExternalLink className="w-3.5 h-3.5 text-brand-600 shrink-0" />
               </a>
             </div>
 
-            {/* Center Animated Location Pin */}
-            <div className="relative z-10 self-center flex flex-col items-center">
-              <div className="relative flex items-center justify-center">
-                <span className="animate-ping absolute inline-flex h-12 w-12 rounded-full bg-brand-400 opacity-60"></span>
-                <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-2xl border-2 border-white">
-                  <MapPin className="w-6 h-6" />
-                </div>
-              </div>
-              <div className="mt-3 px-4 py-1.5 rounded-full bg-navy-900/90 backdrop-blur-md text-white text-xs font-bold border border-white/20 shadow-lg">
-                Lumora Health & Wellness Plaza
-              </div>
-            </div>
-
             {/* Bottom Amenities Pill */}
-            <div className="relative z-10 p-6 flex flex-wrap items-center gap-3">
-              <span className="px-3 py-1 rounded-lg bg-navy-900/80 backdrop-blur-md text-slate-200 text-xs font-medium border border-white/10 flex items-center gap-1.5">
-                <Car className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="relative z-10 p-4 sm:p-5 flex flex-wrap items-center gap-2.5 pointer-events-none">
+              <span className="px-3 py-1.5 rounded-xl bg-navy-900/90 backdrop-blur-md text-slate-100 text-xs font-medium border border-white/10 shadow-lg flex items-center gap-1.5 pointer-events-auto">
+                <Car className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>Complimentary Valet Parking</span>
               </span>
-              <span className="px-3 py-1 rounded-lg bg-navy-900/80 backdrop-blur-md text-slate-200 text-xs font-medium border border-white/10">
+              <span className="px-3 py-1.5 rounded-xl bg-navy-900/90 backdrop-blur-md text-slate-100 text-xs font-medium border border-white/10 shadow-lg pointer-events-auto">
                 Wheelchair Accessible Entrance
               </span>
             </div>
