@@ -77,11 +77,10 @@ export const Navbar = ({ onOpenBooking, currentView, onViewChange }) => {
 
       {/* Main Glass Navbar */}
       <nav
-        className={`transition-all duration-300 px-4 sm:px-6 lg:px-8 ${
-          isScrolled
-            ? 'glass-panel shadow-glass py-3.5 bg-white/85'
-            : 'bg-white/60 backdrop-blur-md py-4 sm:py-5 border-b border-slate-200/50'
-        }`}
+        className={`transition-all duration-300 px-4 sm:px-6 lg:px-8 ${isScrolled
+          ? 'glass-panel shadow-glass py-3.5 bg-white/85'
+          : 'bg-white/60 backdrop-blur-md py-4 sm:py-5 border-b border-slate-200/50'
+          }`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           {/* Logo */}
@@ -117,7 +116,7 @@ export const Navbar = ({ onOpenBooking, currentView, onViewChange }) => {
             >
               <Phone className="w-5 h-5" />
             </a>
-            
+
             <Button
               variant="primary"
               size="md"

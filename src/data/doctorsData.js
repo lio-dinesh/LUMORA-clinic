@@ -48,7 +48,7 @@ export const doctorsData = [
     title: "Lead Consultant Dermatologist",
     qualification: "MD, FAAD (Board Certified)",
     experience: "14+ Years",
-    image: "https://images.unsplash.com/photo-1594824813589-7756f7e8a93e?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&w=800&q=80",
     rating: 4.92,
     reviewsCount: 165,
     languages: ["English", "French"],
