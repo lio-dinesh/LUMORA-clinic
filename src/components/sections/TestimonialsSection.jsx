@@ -15,6 +15,7 @@ export const TestimonialsSection = () => {
   const startXRef = useRef(0);
   const scrollLeftStartRef = useRef(0);
   const isHoveredRef = useRef(false);
+  const isVisibleRef = useRef(true);
   const mouseInfluenceRef = useRef(0);
   const rafIdRef = useRef(null);
 
@@ -32,23 +33,32 @@ export const TestimonialsSection = () => {
       track.scrollLeft = scrollPosRef.current;
     }
 
+    // Only run animation when section is in viewport
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
     const animate = (currentTime) => {
       if (!lastTimeRef.current) lastTimeRef.current = currentTime;
-      const deltaTime = (currentTime - lastTimeRef.current) / 1000; // seconds
+      const deltaTime = (currentTime - lastTimeRef.current) / 1000;
       lastTimeRef.current = currentTime;
 
       const trackEl = trackRef.current;
-      if (trackEl && !isDraggingRef.current) {
-        // Calculate speed in px per second
+      if (trackEl && !isDraggingRef.current && isVisibleRef.current) {
         let speed = BASE_SPEED_PX_PER_SEC;
         if (isHoveredRef.current) {
           speed = BASE_SPEED_PX_PER_SEC * 0.3 + mouseInfluenceRef.current * 30;
         }
 
-        // Advance scroll position (right to left)
         scrollPosRef.current += speed * Math.min(deltaTime, 0.1);
 
-        // Seamless wrap-around
         const singleSetWidth = trackEl.scrollWidth / 3;
         if (singleSetWidth > 0) {
           if (scrollPosRef.current >= singleSetWidth * 2) {
@@ -67,6 +77,7 @@ export const TestimonialsSection = () => {
     rafIdRef.current = requestAnimationFrame(animate);
 
     return () => {
+      observer.disconnect();
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     };
   }, []);
@@ -76,7 +87,7 @@ export const TestimonialsSection = () => {
     if (!containerRef.current || isDraggingRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const relativeX = (e.clientX - rect.left) / rect.width;
-    const normalized = (relativeX - 0.5) * 2; // -1 to 1
+    const normalized = (relativeX - 0.5) * 2;
     mouseInfluenceRef.current = normalized * 1.5;
   };
 
@@ -144,10 +155,6 @@ export const TestimonialsSection = () => {
 
   return (
     <section id="reviews" className="py-20 lg:py-28 bg-slate-50/70 relative overflow-hidden select-none">
-      {/* Background ambient lighting */}
-      <div className="absolute top-10 left-1/3 w-96 h-96 bg-brand-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-1/3 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
         {/* Header */}
         <SectionHeading
@@ -203,8 +210,8 @@ export const TestimonialsSection = () => {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="flex gap-6 overflow-x-hidden scrollbar-none will-change-scroll py-2 px-6"
-          style={{ transform: 'translateZ(0)' }}
+          className="flex gap-6 overflow-x-hidden scrollbar-none will-change-transform py-2 px-6"
+          style={{ transform: 'translate3d(0, 0, 0)' }}
         >
           {loopedReviews.map((review, idx) => (
             <div
@@ -241,6 +248,7 @@ export const TestimonialsSection = () => {
                       alt={review.name}
                       className="w-11 h-11 rounded-full object-cover border-2 border-brand-500 shadow-sm"
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center">
                       <CheckCircle className="w-2.5 h-2.5 text-white" />

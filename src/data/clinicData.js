@@ -14,9 +14,10 @@ export const clinicData = {
     emergencyPhone: "+1 (800) 911-CARE",
     whatsapp: "+1 (800) 492-7836",
     email: "concierge@lumoraclinic.com",
-    address: "450 Medical Boulevard, Suite 800",
-    cityStateZip: "Metro Health District, CA 90210",
-    mapsUrl: "https://maps.google.com/?q=Lumora+Health+and+Wellness+Clinic",
+    address: "Dr. V.P.R. Nagar, Manimangalam",
+    cityStateZip: "Tambaram, Chennai - 601301",
+    fullAddress: "Dr. V.P.R. Nagar, Manimangalam, Tambaram, Chennai - 601301",
+    mapsUrl: "https://maps.google.com/?q=Dr.+V.P.R.+Nagar,+Manimangalam,+Tambaram,+Chennai+-+601301",
   },
   
   hours: [

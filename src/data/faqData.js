@@ -41,6 +41,6 @@ export const faqData = [
     id: "faq-7",
     category: "General",
     question: "Where is Lumora Health & Wellness Clinic located, and is parking available?",
-    answer: "We are located at 450 Medical Boulevard, Suite 800, Metro Health District. Complimentary private valet parking and covered accessible patient parking are provided at our main entrance."
+    answer: "We are located at Dr. V.P.R. Nagar, Manimangalam, Tambaram, Chennai - 601301. Complimentary private valet parking and covered accessible patient parking are provided at our main entrance."
   }
 ];

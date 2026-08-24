@@ -12,8 +12,8 @@ export const ContactAndMap = () => {
         {/* Header */}
         <SectionHeading
           eyebrow="Location & Accessibility"
-          title="Visit Lumora Health & Wellness in the"
-          titleHighlight="Metro Health District"
+          title="Visit Lumora Health & Wellness in"
+          titleHighlight="Tambaram, Chennai"
           description="Centrally located with private valet parking, direct patient drop-off, and seamless transit connections."
           align="center"
         />
@@ -38,7 +38,7 @@ export const ContactAndMap = () => {
             <div className="relative z-10 p-6 flex items-center justify-between">
               <div className="px-3.5 py-1.5 rounded-xl bg-navy-900/90 text-white backdrop-blur-md text-xs font-semibold flex items-center gap-2 border border-white/10">
                 <MapPin className="w-3.5 h-3.5 text-brand-400" />
-                <span>Metro Health District, Suite 800</span>
+                <span>Dr. V.P.R. Nagar, Tambaram, Chennai</span>
               </div>
 
               <a
@@ -124,7 +124,7 @@ export const ContactAndMap = () => {
                   <div>
                     <strong className="text-navy-900 block font-semibold">Parking & Transit</strong>
                     <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-                      Enter through Gate 2 for complimentary valet service. 3-minute walk from Metro Health District Station (Line 4).
+                      Enter through Main Gate for complimentary valet service. Conveniently accessible from Tambaram with dedicated patient parking.
                     </p>
                   </div>
                 </div>

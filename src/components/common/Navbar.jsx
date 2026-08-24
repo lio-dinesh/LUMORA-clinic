@@ -63,7 +63,7 @@ export const Navbar = ({ onOpenBooking, currentView, onViewChange }) => {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-slate-400">{clinicData.contact.address}</span>
+            <span className="text-slate-400">{clinicData.contact.fullAddress || `${clinicData.contact.address}, ${clinicData.contact.cityStateZip}`}</span>
             <a
               href={`tel:${clinicData.contact.phone.replace(/[^0-9]/g, '')}`}
               className="text-white hover:text-brand-300 transition-colors flex items-center gap-1"
